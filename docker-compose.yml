@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  sftp:
+    image: atmoz/sftp
+    container_name: weather-sftp
+    ports:
+      - "2222:22"
+    volumes:
+      - ./upload:/home/weather/upload
+    command: weather:weather123:::upload
